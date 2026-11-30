@@ -1,0 +1,314 @@
+CREATE DATABASE EmployeeInformation;
+GO
+
+USE EmployeeInformation;
+GO
+
+CREATE TABLE Employees (
+     employee_id INT IDENTITY(2781,1) PRIMARY KEY,
+     first_name  VARCHAR(25) NOT NULL,
+     last_name   VARCHAR(25) NOT NULL,
+     hire_date   DATE NOT NULL,
+     status      VARCHAR(8) DEFAULT 'active'
+ );
+
+ CREATE TABLE Roles (
+     role_id   INT IDENTITY(1,1) PRIMARY KEY,
+     role_name VARCHAR(26) NOT NULL
+ );
+
+ CREATE TABLE Employee_Roles (
+     employee_id INT
+         REFERENCES Employees(employee_id),
+     role_id     INT
+         REFERENCES Roles(role_id)
+ );
+
+ CREATE TABLE Availability (
+     availability_id INT IDENTITY(1,1) PRIMARY KEY,
+     employee_id     INT NOT NULL
+         REFERENCES Employees(employee_id),
+     day_of_week     VARCHAR(9) NOT NULL,
+     start_time      TIME NOT NULL,
+     end_time        TIME NOT NULL
+ );
+
+ CREATE TABLE Schedules (
+     shift_id    INT IDENTITY(1,1) PRIMARY KEY,
+     employee_id INT NOT NULL
+         REFERENCES Employees(employee_id),
+     role_id     INT NOT NULL
+         REFERENCES Roles(role_id),
+     shift_date  DATE NOT NULL,
+     start_time  TIME NOT NULL,
+     end_time    TIME NOT NULL
+ );
+
+ CREATE TABLE PTO (
+     pto_id      INT IDENTITY(1,1) PRIMARY KEY,
+     employee_id INT NOT NULL
+        REFERENCES Employees(employee_id),
+     start_date  DATE NOT NULL,
+     end_date    DATE NOT NULL,
+     leave_type  VARCHAR(8) NOT NULL,
+     status      VARCHAR(8) DEFAULT 'pending'
+ );
+
+ CREATE TABLE Employee_Pay (
+     salary_id      INT IDENTITY(1,1) PRIMARY KEY,
+     employee_id    INT NOT NULL
+         REFERENCES Employees(employee_id),
+     pay_rate       DECIMAL(6,2) NOT NULL,
+ );
+
+
+INSERT INTO Roles 
+VALUES
+('Store Manager'),
+('Assistant Manager'),
+('Product Supervisor'),
+('Cashier'),
+('Sales Associate'),
+('Stock Associate'),
+('Customer Service'),
+('Receiving Clerk'),
+('Operations Associate'),
+('Help Desk Associate');
+
+INSERT INTO  Employees (first_name, last_name, hire_date, status)
+VALUES 
+('Jeff', 'Hardy', '10/20/2026', 'active'),
+('John', 'Smith', '9/25/2026', 'active'),
+('Cody', 'Gakpo', '12/21/2025', 'active'), 
+('Luis', 'Suarez', '6/20/2025', 'active'), 
+('Thomas', 'Reed', '7/15/2026', 'active'),
+('Darelle', 'Revis', '4/13/2026', 'active'),
+('Rex', 'Ryan', '8/12/2026', 'active'),
+('Lautaro', 'Martinez', '9/12/2026', 'active'),
+('Jeb', 'Bush', '6/14/2026', 'active'),
+('Declan',' Rice', '3/13/2026', 'active'),
+('Anthony', 'Saprono', '10/25/2026', 'active'),
+('Donald', 'Pavon', '3/18/2026', 'active'),
+('Abass', 'Syed', '8/16/2026', 'active'),
+('Timothy', 'Robertson', '11/1/2026', 'active'),
+('Daniel', 'Lugo', '6/12/2026', 'active'),
+('Micheal', 'Baleba', '4/2/2026', 'active')
+
+INSERT INTO Employee_Roles (employee_id, role_id)
+VALUES
+(2781,1),
+(2782,2),
+(2783,3),
+(2784,4),
+(2785,5),
+(2786,6),
+(2787,7),
+(2788,8),
+(2789,9),
+(2790,10),
+(2791,4),
+(2792,5),
+(2793,6),
+(2794,7), 
+(2795,8),
+(2796,4)
+
+
+INSERT INTO Availability (employee_id, day_of_week, start_time, end_time)
+VALUES
+('2781','Monday','9:00AM','5:00PM'),
+('2781','Tuesday','9:00AM','5:00PM'),
+('2781','Wednesday','9:00AM','5:00PM'),
+('2781','Thursday','9:00AM','5:00PM'),
+('2781','Saturday','9:00AM','5:00PM'),
+('2782','Monday','11:00AM','6:00PM'),
+('2782','Tuesday','10:00AM','6:00PM'),
+('2782','Wednesday','9:00AM','5:00PM'),
+('2782','Thursday','9:00AM','5:00PM'),
+('2782','Saturday','11:00AM','7:00PM'),
+('2783','Monday','9:00AM','5:00PM'),
+('2783','Tuesday','9:00AM','5:00PM'),
+('2783','Wednesday','9:00AM','5:00PM'),
+('2783','Thursday','9:00AM','5:00PM'),
+('2783','Saturday','9:00AM','5:00PM'), 
+('2784','Monday','9:00AM','5:00PM'),
+('2784','Tuesday','9:00AM','5:00PM'),
+('2784','Wednesday','9:00AM','5:00PM'),
+('2784','Saturday','9:00AM','5:00PM'),
+('2785','Monday','9:00AM','5:00PM'),
+('2785','Tuesday','9:00AM','5:00PM'),
+('2785','Saturday','9:00AM','5:00PM'),
+('2786','Monday','6:00AM','2:00PM'),
+('2786','Wednesday','6:00AM','2:00PM'),
+('2786','Saturday','6:00AM','2:00PM'),
+('2787','Monday','10:00AM','6:00PM'),
+('2787','Tuesday','10:00AM','6:00PM'),
+('2787','Thursday','10:00AM','6:00PM'),
+('2788','Tuesday','7:00AM','3:00PM'),
+('2788','Thursday','7:00AM','3:00PM'),
+('2789','Monday','9:00AM','5:00PM'),
+('2789','Wednesday','9:00AM','5:00PM'),
+('2789','Saturday','9:00AM','5:00PM'),
+('2790','Tuesday','9:00AM','5:00PM'),
+('2790','Thursday','9:00AM','5:00PM'),
+('2791','Tuesday','12:00PM','8:00PM'),
+('2791','Thursday','12:00PM','8:00PM'),
+('2791','Saturday','9:00AM','5:00PM'),
+('2792','Wednesday','11:00AM','7:00PM'),
+('2792','Thursday','11:00AM','7:00PM'),
+('2792','Saturday','11:00AM','7:00PM'),
+('2793','Tuesday','6:00AM','2:00PM'),
+('2793','Thursday','6:00AM','2:00PM'),
+('2793','Saturday','6:00AM','2:00PM'),
+('2794','Wednesday','10:00AM','6:00PM'),
+('2794','Saturday','10:00AM','6:00PM'),
+('2795','Monday','7:00AM','3:00PM'),
+('2795','Saturday','7:00AM','3:00PM'),
+('2796','Monday','12:00PM','8:00PM'),
+('2796','Wednesday','12:00PM','8:00PM'),
+('2796','Thursday','9:00AM','5:00PM');
+
+INSERT INTO Schedules (employee_id, role_id, shift_date, start_time, end_time)
+VALUES
+('2781','1','11/2/2026','9:00AM','5:00PM'),
+('2781','1','11/3/2026','9:00AM','5:00PM'),
+('2781','1','11/4/2026','9:00AM','5:00PM'),
+('2781','1','11/5/2026','9:00AM','5:00PM'),
+('2781','1','11/7/2026','9:00AM','5:00PM'),
+('2782','2','11/2/2026','9:00AM','5:00PM'),
+('2782','2','11/3/2026','9:00AM','5:00PM'),
+('2782','2','11/4/2026','9:00AM','5:00PM'),
+('2782','2','11/5/2026','9:00AM','5:00PM'),
+('2783','3','11/2/2026','9:00AM','5:00PM'),
+('2783','3','11/3/2026','9:00AM','5:00PM'),
+('2783','3','11/5/2026','9:00AM','5:00PM'),
+('2784','4','11/2/2026','9:00AM','5:00PM'),
+('2784','4','11/3/2026','9:00AM','5:00PM'),
+('2784','4','11/4/2026','9:00AM','5:00PM'),
+('2784','4','11/7/2026','9:00AM','5:00PM'), 
+('2785','5','11/2/2026','9:00AM','5:00PM'), 
+('2785','5','11/3/2026','9:00AM','5:00PM'),
+('2785','5','11/7/2026','9:00AM','5:00PM'),
+('2786','6','11/2/2026','6:00AM','2:00PM'),
+('2786','6','11/4/2026','6:00AM','2:00PM'),
+('2786','6','11/7/2026','6:00AM','2:00PM'),
+('2787','7','11/2/2026','10:00AM','6:00PM'),
+('2787','7','11/3/2026','10:00AM','6:00PM'),
+('2787','7','11/5/2026','10:00AM','6:00PM'),
+('2788','8','11/3/2026','7:00AM','3:00PM'),
+('2788','8','11/5/2026','7:00AM','3:00PM'),
+('2789','9','11/2/2026','9:00AM','5:00PM'),
+('2789','9','11/4/2026','9:00AM','5:00PM'),
+('2790','10','11/3/2026','9:00AM','5:00PM'),
+('2790','10','11/5/2026','9:00AM','5:00PM'), 
+('2791','4','11/3/2026','12:00PM','8:00PM'), 
+('2791','4','11/5/2026','12:00PM','8:00PM'), 
+('2792','5','11/4/2026','11:00AM','7:00PM'), 
+('2792','5','11/5/2026','11:00AM','7:00PM'),
+('2793','6','11/3/2026','6:00AM','2:00PM'),
+('2793','6','11/5/2026','6:00AM','2:00PM'),
+('2794','7','11/4/2026','10:00AM','6:00PM'),
+('2795','8','11/2/2026','7:00AM','3:00PM'),
+('2796','4','11/2/2026','12:00PM','8:00PM'),
+('2796','4','11/4/2026','12:00PM','8:00PM'),
+('2796','4','11/5/2026','9:00AM','5:00PM')
+
+INSERT INTO PTO (employee_id, start_date, end_date, leave_type, status) 
+VALUES
+('2783', '11/20/2026', '11/25/2026', 'vacation', 'approved'),
+('2794', '11/16/2026', '11/18/2026', 'vacation', 'approved'),
+('2790', '11/12/2026', '11/16/2026', 'vacation', 'approved')
+
+
+INSERT INTO Employee_Pay (employee_id, pay_rate)
+VALUES 
+('2781','35.98'),
+('2782','25.40'),
+('2783', '23.18'),
+('2784', '15.90'),
+('2785', '17.01'),
+('2786', '17.34'),
+('2787', '17.96'),
+('2788', '21.76'),
+('2789', '19.00'),
+('2790', '29.74'),
+('2791', '15.90'),
+('2792', '17.01'),
+('2793', '17.34'),
+('2794', '17.96'),
+('2795', '21.76'),
+('2796', '15.90')
+
+-- Situation #1: Luis Suarez, who is a Cashier, Calls Out on Saturday. We need to find another Cashier who can cover that shift through their Availability. 
+SELECT * FROM Employee_Roles WHERE role_id =4;
+SELECT * FROM Availability WHERE employee_id IN ('2791','2796') AND day_of_week = 'Saturday';
+SELECT * FROM Employees WHERE employee_id = '2791';
+
+-- availability_id  employee_id  day_of_week  start_time  end_time  
+-- 1057             2791         Saturday     09:00:00    17:00:00  
+-- employee_id  first_name  last_name   hire_date   status    
+-- 2791         Anthony     Saprono     2026-10-25  active  
+
+-- Situation #2: Due to store regulation, Stock Associates schedules are immediately switched to only work nights. 
+SELECT * FROM Employee_Roles WHERE role_id=6;
+SELECT * FROM Employees WHERE employee_id = '2786';
+SELECT * FROM Employees WHERE employee_id = '2793';
+UPDATE Schedules
+SET start_time = '11:00PM', end_time = '7:00AM'
+WHERE employee_id IN ('2786','2793');
+
+SELECT * FROM Schedules WHERE employee_id IN ('2786','2793');
+
+-- employee_id  first_name  last_name   hire_date   status    
+-- 2786         Darelle     Revis       2026-04-13  active   
+-- employee_id  first_name  last_name   hire_date   status    
+-- 2793         Abass       Syed        2026-08-16  active    
+-- shift_id    employee_id  role_id     shift_date  start_time  end_time  
+-- 1037        2786         6           2026-11-02  23:00:00    07:00:00  
+-- 1038        2786         6           2026-11-04  23:00:00    07:00:00  
+-- 1039        2786         6           2026-11-07  23:00:00    07:00:00  
+-- 1053        2793         6           2026-11-03  23:00:00    07:00:00  
+-- 1054        2793         6           2026-11-05  23:00:00    07:00:00  
+
+
+-- Situation #3 Payroll is due for the week is we must see what everyone is owed by the hours they worked. Using the hours we must multiply by the appropiate hourly pay. 
+SELECT employee_id, COUNT(*) * 8 AS weekly_hours
+FROM Schedules
+GROUP BY employee_id;
+
+-- employee_id  weekly_hours
+-- 2781         40 * 35.98 = $1,439.2
+-- 2782         32 * 25.40 = $812.8    
+-- 2783         24 * 23.18 = $556.32        
+-- 2784         32 * 15.90 = $508.8        
+-- 2785         24 * 17.01 = $408.24        
+-- 2786         24 * 17.34 = $416.16         
+-- 2787         24 * 17.96 = $431.01        
+-- 2788         16 * 21.76 = $348.16        
+-- 2789         16 * 19.00 = $304.0        
+-- 2790         16 * 29.74 = $475.84        
+-- 2791         16 * 15.90 = $254.4        
+-- 2792         16 * 17.01 = $272.16        
+-- 2793         16 * 17.34 = $277.44        
+-- 2794         8  * 17.96 = $143.68         
+-- 2795         8  * 21.76 = $174.08         
+-- 2796         24 * 15.90 = $381.60     
+
+
+-- Situation #4 To get ready for the month towards scheduling we must look at who is going to be off ahead of time for shceduling reasons 
+SELECT * FROM PTO
+WHERE start_date BETWEEN '2026-11-01' AND '2026-11-30';
+SELECT * FROM Employees WHERE employee_id = '2783';
+SELECT * FROM Employees WHERE employee_id = '2794';
+SELECT * FROM Employees WHERE employee_id = '2790';
+-- pto_id      employee_id  start_date  end_date    leave_type  status    
+-- 2005        2783         2026-11-20  2026-11-25  vacation    approved  
+-- 2006        2794         2026-11-16  2026-11-18  vacation    approved  
+-- 2007        2790         2026-11-12  2026-11-16  vacation    approved  
+-- employee_id  first_name  last_name   hire_date   status    
+-- 2783         Cody        Gakpo       2025-12-21  active    
+-- 2794         Timothy     Robertson   2026-11-01  active      
+-- 2790         Declan      Rice        2026-03-13  active    
+
+
+
