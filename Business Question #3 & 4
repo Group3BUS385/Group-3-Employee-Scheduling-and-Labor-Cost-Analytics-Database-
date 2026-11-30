@@ -1,0 +1,42 @@
+
+-- Situation #3 Payroll is due for the week is we must see what everyone is owed by the hours they worked. Using the hours we must multiply by the appropiate hourly pay. 
+SELECT employee_id, COUNT(*) * 8 AS weekly_hours
+FROM Schedules
+GROUP BY employee_id;
+
+-- employee_id  weekly_hours
+-- 2781         40 * 35.98 = $1,439.2
+-- 2782         32 * 25.40 = $812.8    
+-- 2783         24 * 23.18 = $556.32        
+-- 2784         32 * 15.90 = $508.8        
+-- 2785         24 * 17.01 = $408.24        
+-- 2786         24 * 17.34 = $416.16         
+-- 2787         24 * 17.96 = $431.01        
+-- 2788         16 * 21.76 = $348.16        
+-- 2789         16 * 19.00 = $304.0        
+-- 2790         16 * 29.74 = $475.84        
+-- 2791         16 * 15.90 = $254.4        
+-- 2792         16 * 17.01 = $272.16        
+-- 2793         16 * 17.34 = $277.44        
+-- 2794         8  * 17.96 = $143.68         
+-- 2795         8  * 21.76 = $174.08         
+-- 2796         24 * 15.90 = $381.60     
+
+
+-- Situation #4 To get ready for the month towards scheduling we must look at who is going to be off ahead of time for shceduling reasons 
+SELECT * FROM PTO
+WHERE start_date BETWEEN '2026-11-01' AND '2026-11-30';
+SELECT * FROM Employees WHERE employee_id = '2783';
+SELECT * FROM Employees WHERE employee_id = '2794';
+SELECT * FROM Employees WHERE employee_id = '2790';
+-- pto_id      employee_id  start_date  end_date    leave_type  status    
+-- 2005        2783         2026-11-20  2026-11-25  vacation    approved  
+-- 2006        2794         2026-11-16  2026-11-18  vacation    approved  
+-- 2007        2790         2026-11-12  2026-11-16  vacation    approved  
+-- employee_id  first_name  last_name   hire_date   status    
+-- 2783         Cody        Gakpo       2025-12-21  active    
+-- 2794         Timothy     Robertson   2026-11-01  active      
+-- 2790         Declan      Rice        2026-03-13  active    
+
+
+
