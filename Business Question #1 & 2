@@ -1,0 +1,19 @@
+-- Situation #1: Luis Suarez, who is a Cashier, Calls Out on Saturday. We need to find another Cashier who can cover that shift through their Availability. 
+SELECT * FROM Employee_Roles WHERE role_id =4;
+SELECT * FROM Availability WHERE employee_id IN ('2791','2796') AND day_of_week = 'Saturday';
+SELECT * FROM Employees WHERE employee_id = '2791';
+
+-- availability_id  employee_id  day_of_week  start_time  end_time  
+-- 1057             2791         Saturday     09:00:00    17:00:00  
+-- employee_id  first_name  last_name   hire_date   status    
+-- 2791         Anthony     Saprono     2026-10-25  active  
+
+-- Situation #2: Due to store regulation, Stock Associates schedules are immediately switched to only work nights. 
+SELECT * FROM Employee_Roles WHERE role_id=6;
+SELECT * FROM Employees WHERE employee_id = '2786';
+SELECT * FROM Employees WHERE employee_id = '2793';
+UPDATE Schedules
+SET start_time = '11:00PM', end_time = '7:00AM'
+WHERE employee_id IN ('2786','2793');
+
+This is Anthony Restivo's second contribution where he answers questions from the database through a situation where an Employee calls out and coverage is needed. Also, updating scheduling within the database to change hours to overnight. 
