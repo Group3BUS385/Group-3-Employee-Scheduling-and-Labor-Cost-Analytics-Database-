@@ -1,4 +1,4 @@
-NSERT INTO Employee_Roles (employee_id, role_id)
+INSERT INTO Employee_Roles (employee_id, role_id)
 VALUES
 (2781,1),
 (2782,2),
