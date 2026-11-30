@@ -1,0 +1,65 @@
+-- CREATE DATABASE EmployeeInformation;
+-- GO
+
+-- USE EmployeeInformation;
+-- GO
+
+-- CREATE TABLE Employees (
+--     employee_id INT IDENTITY(2781,1) PRIMARY KEY,
+--     first_name  VARCHAR(25) NOT NULL,
+--     last_name   VARCHAR(25) NOT NULL,
+--     hire_date   DATE NOT NULL,
+--     status      VARCHAR(8) DEFAULT 'active'
+-- );
+
+-- CREATE TABLE Roles (
+--     role_id   INT IDENTITY(1,1) PRIMARY KEY,
+--     role_name VARCHAR(26) NOT NULL
+-- );
+
+-- CREATE TABLE Employee_Roles (
+--     employee_id INT
+--         REFERENCES Employees(employee_id),
+--     role_id     INT
+--         REFERENCES Roles(role_id)
+-- );
+
+-- CREATE TABLE Availability (
+--     availability_id INT IDENTITY(1,1) PRIMARY KEY,
+--     employee_id     INT NOT NULL
+--         REFERENCES Employees(employee_id),
+--     day_of_week     VARCHAR(9) NOT NULL,
+--     start_time      TIME NOT NULL,
+--     end_time        TIME NOT NULL
+-- );
+
+-- CREATE TABLE Schedules (
+--     shift_id    INT IDENTITY(1,1) PRIMARY KEY,
+--     employee_id INT NOT NULL
+--         REFERENCES Employees(employee_id),
+--     role_id     INT NOT NULL
+--         REFERENCES Roles(role_id),
+--     shift_date  DATE NOT NULL,
+--     start_time  TIME NOT NULL,
+--     end_time    TIME NOT NULL
+-- );
+
+-- CREATE TABLE PTO (
+--     pto_id      INT IDENTITY(1,1) PRIMARY KEY,
+--     employee_id INT NOT NULL
+--         REFERENCES Employees(employee_id),
+--     start_date  DATE NOT NULL,
+--     end_date    DATE NOT NULL,
+--     leave_type  VARCHAR(8) NOT NULL,
+--     status      VARCHAR(8) DEFAULT 'pending'
+-- );
+
+-- CREATE TABLE Employee_Pay (
+--     salary_id      INT IDENTITY(1,1) PRIMARY KEY,
+--     employee_id    INT NOT NULL
+--         REFERENCES Employees(employee_id),
+--     pay_rate       DECIMAL(6,2) NOT NULL,
+-- );
+
+
+Employee, Roles, Employee_Roles, Availiability, Schedules, Paid_Time_Off, and Employee_Pay are the seven tables that Anthony Restivo created to begin the project. Primary and foreign keys were used to connect the fields. 
