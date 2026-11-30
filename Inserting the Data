@@ -1,0 +1,31 @@
+INSERT INTO Roles 
+VALUES
+('Store Manager'),
+('Assistant Manager'),
+('Product Supervisor'),
+('Cashier'),
+('Sales Associate'),
+('Stock Associate'),
+('Customer Service'),
+('Receiving Clerk'),
+('Operations Associate'),
+('Help Desk Associate');
+
+INSERT INTO  Employees (first_name, last_name, hire_date, status)
+VALUES 
+('Jeff', 'Hardy', '10/20/2026', 'active'),
+('John', 'Smith', '9/25/2026', 'active'),
+('Cody', 'Gakpo', '12/21/2025', 'active'), 
+('Luis', 'Suarez', '6/20/2025', 'active'), 
+('Thomas', 'Reed', '7/15/2026', 'active'),
+('Darelle', 'Revis', '4/13/2026', 'active'),
+('Rex', 'Ryan', '8/12/2026', 'active'),
+('Lautaro', 'Martinez', '9/12/2026', 'active'),
+('Jeb', 'Bush', '6/14/2026', 'active'),
+('Declan',' Rice', '3/13/2026', 'active'),
+('Anthony', 'Saprono', '10/25/2026', 'active'),
+('Donald', 'Pavon', '3/18/2026', 'active'),
+('Abass', 'Syed', '8/16/2026', 'active'),
+('Timothy', 'Robertson', '11/1/2026', 'active'),
+('Daniel', 'Lugo', '6/12/2026', 'active'),
+('Micheal', 'Baleba', '4/2/2026', 'active')
