@@ -16,4 +16,4 @@ UPDATE Schedules
 SET start_time = '11:00PM', end_time = '7:00AM'
 WHERE employee_id IN ('2786','2793');
 
-This is Anthony Restivo's second contribution where he answers questions from the database through a situation where an Employee calls out and coverage is needed. Also, updating scheduling within the database to change hours to overnight. 
+
